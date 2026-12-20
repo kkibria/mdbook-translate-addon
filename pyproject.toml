@@ -1,6 +1,6 @@
 [project]
 name = "mdbook-translate-addon"
-version = "0.2.0"
+version = "0.2.1"
 description = "Google Translate links and toolbar-aware sidebar layout for mdBook publications"
 readme = "README.md"
 requires-python = ">=3.11"

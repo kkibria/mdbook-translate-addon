@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Render mdBook's contents links into every built reading page, rather than relying on JavaScript or an iframe that can return readers to the original language.
+- Use ordinary public chapter URLs so Google rewrites them for the reader's currently selected language; never hardcode the default target language into chapter navigation.
+- Preserve nested contents, current-chapter highlighting, and fold controls on the original site. Keep all branches accessible without scripts.
+
 ## 0.2.0
 
 - Package the add-on as `mdbook-translate-addon`, with wheel and source builds.

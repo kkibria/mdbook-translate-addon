@@ -6,6 +6,7 @@ import os
 import re
 
 from .installer import InstallError, ROOT, translation_url, link_block, BEGIN, END
+from .navigation import static_sidebar
 
 HEAD_BEGIN = '<!-- mdbook-translate:head -->'
 HEAD_END = '<!-- /mdbook-translate:head -->'
@@ -84,10 +85,11 @@ def apply_translation(build: Path, public_url: str, options: TranslationOptions)
         if any(p.is_symlink() for p in (page, *page.parents)):
             raise InstallError(f'Symlinked translation page: {page}')
         text = page.read_text(encoding='utf-8')
+        text = static_sidebar(text, build, page, public_url)
         text = remove_block(text, HEAD_BEGIN, HEAD_END)
         if page == index:
             text = remove_block(text, BEGIN, END)
-            if re.search(r'<[^>]+(?:data-mdbook-translate|id=[\"\']bangla-translation-link)', text):
+            if re.search(r'<[^>]+(?:data-mdbook-translate(?=[\s=>])|id=[\"\']bangla-translation-link)', text):
                 raise InstallError('Remove the old hand-written translation link before enabling deployment-managed translation.')
             main = re.search(r'<main\b[^>]*>.*?</h1\s*>', text, re.S | re.I)
             if main is None:

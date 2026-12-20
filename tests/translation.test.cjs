@@ -28,7 +28,7 @@ for (const [hostname, marker, hidden] of [
                 window: {location: {hostname}},
                 document: {readyState,
                     querySelector: () => marker ? {} : null,
-                    querySelectorAll: () => links,
+                    querySelectorAll: (selector) => selector === "[data-mdbook-translate]" ? links : [],
                     addEventListener: (event, callback) => { onReady = callback; },
                 },
             });
@@ -46,4 +46,26 @@ test('a chapter with no translation link does not fail', () => {
         window: {location: {hostname: 'writer.github.io'}},
         document: {readyState: 'complete', querySelector: () => null, querySelectorAll: () => []},
     });
+});
+
+
+test('static contents fold controls toggle without regenerating chapter links', () => {
+    let onClick;
+    let toggled;
+    const item = {classList: {toggle: (name) => { toggled = name; }}};
+    const control = {
+        addEventListener: (name, handler) => { assert.equal(name, 'click'); onClick = handler; },
+        closest: () => item,
+    };
+    vm.runInNewContext(script, {
+        window: {location: {hostname: 'writer.example'}},
+        document: {
+            readyState: 'complete', querySelector: () => null,
+            querySelectorAll: (selector) => selector.includes('chapter-fold-toggle') ? [control] : [],
+        },
+    });
+    let prevented = false;
+    onClick({preventDefault: () => { prevented = true; }});
+    assert.equal(toggled, 'expanded');
+    assert.equal(prevented, true);
 });

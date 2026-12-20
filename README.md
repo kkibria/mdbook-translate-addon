@@ -2,7 +2,7 @@
 
 A small, self-contained Google Translate reading option for mdBook. It adds a configurable link, keeps that link out of translated copies, and makes room for Google's toolbar above the contents sidebar.
 
-Version: **0.2.0**. Extracted from the working integration in *In Search of a Story*. The add-on uses local assets; it requires no JavaScript framework, npm dependency, CDN, or additional mdBook preprocessor. The translation itself is supplied by Google.
+Version: **0.2.1**. Extracted from the working integration in *In Search of a Story*. The add-on uses local assets; it requires no JavaScript framework, npm dependency, CDN, or additional mdBook preprocessor. The translation itself is supplied by Google.
 
 ## Recommended: a uv dependency used by deploy
 

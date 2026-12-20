@@ -29,8 +29,16 @@ The extracted behavior has working feedback from the source book. This package h
 
 ## Packaging and deployment contract
 
-`pyproject.toml` builds a dependency-free package using `uv_build`. Canonical assets live under `src/mdbook_translate_addon/assets/` and are included in the wheel. The version is 0.2.0. The root installer remains a source-checkout compatibility entry point; installed users can use `mdbook-translate-install`.
+`pyproject.toml` builds a dependency-free package using `uv_build`. Canonical assets live under `src/mdbook_translate_addon/assets/` and are included in the wheel. The current patch version is 0.2.1. The root installer remains a source-checkout compatibility entry point; installed users can use `mdbook-translate-install`.
 
 The preferred API is `TranslationOptions.from_mapping`, `apply_translation`, and `validate_translation_audit` in `mdbook_translate_addon.publication`. The caller supplies the resolved public URL; this package does not infer providers or query accounts. It returns asset paths that the caller must verify are included in the final publication audit.
 
 Deployment mode operates on generated HTML only. Validate settings before provider actions, run the enhancement after building and URL resolution, then audit. Unknown settings and invalid values are errors. Disabled mode leaves input untouched; a normal fresh mdBook build removes earlier generated controls.
+
+## Contents navigation in Google Translate
+
+The user reported that using the contents panel returned to English. mdBook 0.5 generates sidebar links in a custom element through `toc-*.js` and falls back to `toc.html` in an iframe. Google injects an original-site base URL; dynamically generated links and iframe links can therefore escape its ordinary HTML rewriting.
+
+Version 0.2.1 inserts the actual chapter-list markup from `toc.html` into each built page. It replaces the custom element with a normal scrollbox so mdBook cannot regenerate unprocessed links. The iframe fallback is removed. Links use absolute public chapter URLs, leaving Google to rewrite them into the language the reader selected, including a language chosen after entry. No language is hardcoded into chapter links.
+
+The original site keeps normal English chapter links. Branches begin expanded so every chapter is reachable when scripts are omitted. Current-chapter marking is generated server-side, and the add-on supplies fold controls on the original site. The TOC loader is removed so it cannot regenerate original-language links or fragment links after Google rewrites the page. Other mdBook scripts remain. The dynamic “on this page” additions and original TOC scroll-position bookkeeping are not provided by the static sidebar. This trades larger per-page HTML for reliable proxy-visible navigation.

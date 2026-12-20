@@ -15,6 +15,13 @@
                 link.style.removeProperty("display");
             }
         });
+        document.querySelectorAll("[data-mdbook-translate-toc] .chapter-fold-toggle").forEach((toggle) => {
+            toggle.addEventListener("click", (event) => {
+                event.preventDefault();
+                const item = toggle.closest(".chapter-item");
+                if (item) item.classList.toggle("expanded");
+            });
+        });
     };
 
     if (document.readyState === "loading") {
