@@ -6,13 +6,13 @@ Version: **0.2.1**. Extracted from the working integration in *In Search of a St
 
 ## Recommended: a uv dependency used by deploy
 
-Add this local project as a dependency of a book that has the deployment integration:
+From a book project that has the deployment integration, add the GitHub repository as a dependency:
 
 ```sh
-uv add ../mdbook-translate-addon
+uv add git+https://github.com/kkibria/mdbook-translate-addon.git
 ```
 
-This records a normal Python dependency with a local-path source. Keep the sibling checkout alongside the book on machines that use that path. The package is buildable as a wheel and source distribution, so a pinned Git source or package-index release can replace the path later. Version 0.2.0 has not been published to an index or remote by this project.
+This records a Python dependency with a Git source. `uv.lock` pins the resolved commit, so other machines can install the same revision with `uv sync`; a local checkout of the add-on is not required. The package can also be built as a wheel or source distribution. For development against a local checkout, use `uv add /path/to/mdbook-translate-addon` instead.
 
 Configure the reading option in the **book's** `deploy.toml`:
 
@@ -172,7 +172,7 @@ Python tests cover installation, preservation, dry runs, repeated installation, 
 
 ## Update or remove
 
-For local dependency use, keep this checkout available at the path recorded by uv. For distribution, build with `uv build` and pin an actual Git revision or package release once published. No remote publication is performed automatically.
+For Git dependency use, run `uv sync --upgrade-package mdbook-translate-addon` in the book to fetch an updated revision and refresh its lockfile. For local-path development, keep the checkout available at the path recorded by uv. Build distributions with `uv build`. No remote publication is performed automatically.
 
 For manual static installations, keep a tagged checkout of this project for reproducible installations. Change `VERSION` and record meaningful behavior changes in `CHANGELOG.md` for a new release. Copying the installed assets into each book means updating this project alone does not change existing books.
 
