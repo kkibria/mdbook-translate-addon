@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+examples/book/book/
+.DS_Store
+dist/
+.venv/

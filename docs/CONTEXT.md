@@ -1,0 +1,36 @@
+# Why this add-on exists
+
+The author of *In Search of a Story* wanted a quick Bangla reading option while leaving a separately authored Bangla edition for later. A Google Translate proxy link was the quickest useful choice. The label was later broadened to “বাংলায় পড়ুন | Read in other languages with Google Translate” and moved above the cover.
+
+The reusable project was requested after that approach worked in the book. It contains the reading link, visibility behavior, toolbar accommodation, and installation workflow. SEO metadata, cover generation, deployment providers, and the book manuscript remain outside its scope.
+
+## Lessons to preserve
+
+The first implementation displayed the link by default, then tried to hide it when JavaScript detected a `translate.goog` hostname. The published translated HTML retained the link but omitted that script. Checking only the hostname in a mocked script test missed the actual failure.
+
+The working revision starts the link hidden with both the `hidden` attribute and an inline `display: none` style. JavaScript reveals it only on the original site. If Google omits the script, the hidden default remains correct. The user confirmed that behavior worked.
+
+The next problem was mdBook's fixed contents sidebar beginning at the top of the viewport, behind Google's toolbar. Google injects `<meta http-equiv="X-Translated-By" content="Google">`. A CSS `:has()` selector can use that signal without relying on JavaScript. Moving the sidebar down and shortening its height made the contents reachable. The user confirmed that adjustment worked.
+
+The chosen space is 64px on ordinary screens and 96px at widths up to 600px. Those are conservative fixed allowances, not measured toolbar geometry. A collapsed toolbar may leave empty space. No supported setting to automatically collapse Google's current proxy toolbar was established; do not silently promise one or add brittle auto-click code.
+
+## Reuse decisions
+
+- Ship local JavaScript and CSS with each book, without CDN dependencies or a runtime service controlled by this project.
+- Configure the public URL, source language, default target language, label, and toolbar spacing at installation.
+- Use a dedicated asset directory and a marker-delimited link block; retain a manifest with the version and installed asset fingerprints.
+- Preserve existing preprocessors, styles, scripts, and manuscript text. Fail safely if a configuration layout cannot be patched without unrelated changes.
+- The author subsequently requested a uv dependency with options in deploy settings and automatic application by deploy. Version 0.2.0 implements that request. The sibling book deliberately migrated away from its manual link/theme configuration; built output is now enhanced after URL resolution. The manual installer still detects legacy links to prevent accidental duplicates.
+- A reusable agent skill could be added later. None is installed by this project or required to use it.
+
+## What has been verified
+
+The extracted behavior has working feedback from the source book. This package has offline JavaScript tests, installer tests, and a real mdBook integration build. It does not claim that every release is tested against a newly deployed live Google Translate page. Google's injected markup, script filtering, and toolbar design are external behavior and can change.
+
+## Packaging and deployment contract
+
+`pyproject.toml` builds a dependency-free package using `uv_build`. Canonical assets live under `src/mdbook_translate_addon/assets/` and are included in the wheel. The version is 0.2.0. The root installer remains a source-checkout compatibility entry point; installed users can use `mdbook-translate-install`.
+
+The preferred API is `TranslationOptions.from_mapping`, `apply_translation`, and `validate_translation_audit` in `mdbook_translate_addon.publication`. The caller supplies the resolved public URL; this package does not infer providers or query accounts. It returns asset paths that the caller must verify are included in the final publication audit.
+
+Deployment mode operates on generated HTML only. Validate settings before provider actions, run the enhancement after building and URL resolution, then audit. Unknown settings and invalid values are errors. Disabled mode leaves input untouched; a normal fresh mdBook build removes earlier generated controls.

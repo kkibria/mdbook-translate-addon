@@ -1,0 +1,5 @@
+[book]
+title = "A Book in Progress"
+authors = ["Example Author"]
+language = "en"
+src = "src"

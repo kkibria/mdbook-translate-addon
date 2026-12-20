@@ -1,0 +1,18 @@
+/* mdbook-translate-addon: Google can omit JS, so use its proxy metadata. */
+@media screen {
+    html:has(meta[http-equiv="X-Translated-By"][content="Google" i]) {
+        --mdbook-translate-toolbar-space: @DESKTOP@px;
+    }
+
+    html:has(meta[http-equiv="X-Translated-By"][content="Google" i]) .sidebar {
+        top: var(--mdbook-translate-toolbar-space);
+        bottom: 0;
+        height: calc(100% - var(--mdbook-translate-toolbar-space));
+    }
+}
+
+@media screen and (max-width: @BREAKPOINT@px) {
+    html:has(meta[http-equiv="X-Translated-By"][content="Google" i]) {
+        --mdbook-translate-toolbar-space: @MOBILE@px;
+    }
+}
