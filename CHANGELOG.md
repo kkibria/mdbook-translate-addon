@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- Preserve a newly selected toolbar language when following chapter links. Google may translate the current DOM without changing the original `_x_tr_tl` parameter.
+- Synchronize the proxy address and internal translated links with the active document language, and recheck clicked links immediately before navigation.
+- Preserve query parameters, fragments, external links, and the source/original view.
+- Reproduced the Bangla-to-Hindi reversion and verified the fix in an isolated live browser before release.
+
 ## 0.2.1
 
 - Render mdBook's contents links into every built reading page, rather than relying on JavaScript or an iframe that can return readers to the original language.

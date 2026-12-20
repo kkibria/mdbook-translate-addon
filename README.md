@@ -2,7 +2,7 @@
 
 A small, self-contained Google Translate reading option for mdBook. It adds a configurable link, keeps that link out of translated copies, and makes room for Google's toolbar above the contents sidebar.
 
-Version: **0.2.1**. Extracted from the working integration in *In Search of a Story*. The add-on uses local assets; it requires no JavaScript framework, npm dependency, CDN, or additional mdBook preprocessor. The translation itself is supplied by Google.
+Version: **0.2.2**. Extracted from the working integration in *In Search of a Story*. The add-on uses local assets; it requires no JavaScript framework, npm dependency, CDN, or additional mdBook preprocessor. The translation itself is supplied by Google.
 
 ## Recommended: a uv dependency used by deploy
 
@@ -135,7 +135,7 @@ python3 install.py \
   --label 'Leer en español | Read in other languages with Google Translate'
 ```
 
-The target language is an initial choice; readers can select another in Google's toolbar. Available languages and service behavior are controlled by Google.
+The target language is an initial choice; readers can select another in Google's toolbar. The add-on follows the active translated language and updates the proxy address and chapter links so navigation does not revert to the entry language. Available languages and service behavior are controlled by Google.
 
 ## Why the hidden default matters
 
@@ -165,7 +165,7 @@ This checks a local build. The example hostname is illustrative; the translation
 
 ```sh
 python3 -m unittest discover -s tests -v
-node --test tests/translation.test.cjs
+node --test tests/*.test.cjs
 ```
 
 Python tests cover installation, preservation, dry runs, repeated installation, customized assets, path handling, settings, and a real mdBook build when mdBook is installed. JavaScript tests cover original/translated contexts, metadata detection, lookalike hostnames, document readiness, and pages without a link. They simulate browser DOM behavior and do not replace a live translated-page check.
